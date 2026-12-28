@@ -5,12 +5,16 @@
 [ext_resource type="Texture2D" uid="uid://du1hi1wvnq6bl" path="res://crokito.png" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dk62h2taiv8dv" path="res://chao.png" id="4_272bh"]
 [ext_resource type="AudioStream" uid="uid://bnp1hf4tq1wr6" path="res://songs/Monkeys%20Spinning%20Monkeys.mp3" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cxjlklxxsatrf" path="res://ketchup.png" id="6_7mycd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iju3l"]
 radius = 46.010868
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
 size = Vector2(1464, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(24, 24)
 
 [node name="Pai" type="Node2D" unique_id=1255827260]
 
@@ -58,3 +62,14 @@ texture = ExtResource("4_272bh")
 stream = ExtResource("5_lquwl")
 autoplay = true
 parameters/looping = true
+
+[node name="Gota" type="Area2D" parent="." unique_id=625837131]
+
+[node name="Sprite2D" type="Sprite2D" parent="Gota" unique_id=461346996]
+position = Vector2(205, 102)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_7mycd")
+
+[node name="Colisao" type="CollisionShape2D" parent="Gota" unique_id=1816186905]
+position = Vector2(205, 102)
+shape = SubResource("RectangleShape2D_272bh")
