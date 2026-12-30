@@ -1,23 +1,27 @@
 [gd_scene format=3 uid="uid://dpy4yr50bq6cp"]
 
 [ext_resource type="Texture2D" uid="uid://b7iamhot578k0" path="res://ceu.jpg" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://c1s1gh3f23vjb" path="res://main.gd" id="1_5vw27"]
 [ext_resource type="Script" uid="uid://ckglcnvmqre6g" path="res://player.gd" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://du1hi1wvnq6bl" path="res://crokito.png" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dk62h2taiv8dv" path="res://chao.png" id="4_272bh"]
 [ext_resource type="AudioStream" uid="uid://bnp1hf4tq1wr6" path="res://songs/Monkeys%20Spinning%20Monkeys.mp3" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://cxjlklxxsatrf" path="res://ketchup.png" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://dvew5mthmwxlv" path="res://gota.gd" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://d20avyqgt4ddl" path="res://Maionese.png" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://nbbymhpm0sku" path="res://Mostarda.png" id="10_4c57u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iju3l"]
 radius = 46.010868
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
-size = Vector2(1464, 60)
+size = Vector2(2611, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
 size = Vector2(24, 24)
 
 [node name="Pai" type="Node2D" unique_id=1255827260]
+script = ExtResource("1_5vw27")
 
 [node name="BackGround" type="Sprite2D" parent="." unique_id=1549572653]
 position = Vector2(574.49994, 319.99997)
@@ -41,17 +45,7 @@ texture = ExtResource("3_7mycd")
 position = Vector2(570, 608)
 
 [node name="Colisao" type="CollisionShape2D" parent="Ground" unique_id=231386234]
-position = Vector2(-29, 15)
-shape = SubResource("RectangleShape2D_5vw27")
-
-[node name="Colisao2" type="CollisionShape2D" parent="Ground" unique_id=1573510245]
-position = Vector2(-600, -284)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_5vw27")
-
-[node name="Colisao3" type="CollisionShape2D" parent="Ground" unique_id=640645735]
-position = Vector2(613, -329)
-rotation = 1.5707964
+position = Vector2(34.5, 15)
 shape = SubResource("RectangleShape2D_5vw27")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=526115816]
@@ -64,13 +58,47 @@ stream = ExtResource("5_lquwl")
 autoplay = true
 parameters/looping = true
 
-[node name="Gota" type="Area2D" parent="." unique_id=625837131]
+[node name="Ketchup" type="Area2D" parent="." unique_id=625837131]
 position = Vector2(208, 102)
 script = ExtResource("6_272bh")
 
-[node name="Sprite2D" type="Sprite2D" parent="Gota" unique_id=461346996]
+[node name="Sprite2D" type="Sprite2D" parent="Ketchup" unique_id=461346996]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("6_7mycd")
 
-[node name="Colisao" type="CollisionShape2D" parent="Gota" unique_id=1816186905]
+[node name="Colisao" type="CollisionShape2D" parent="Ketchup" unique_id=1816186905]
 shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Maionese" type="Area2D" parent="." unique_id=1544915240]
+position = Vector2(973, -319)
+script = ExtResource("6_272bh")
+value = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Maionese" unique_id=996714627]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("9_kek77")
+
+[node name="Colisao" type="CollisionShape2D" parent="Maionese" unique_id=423131994]
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Mostarda" type="Area2D" parent="." unique_id=1571516521]
+position = Vector2(371, -761)
+script = ExtResource("6_272bh")
+value = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Mostarda" unique_id=1164410647]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("10_4c57u")
+
+[node name="Colisao" type="CollisionShape2D" parent="Mostarda" unique_id=854787941]
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Placar" type="Label" parent="." unique_id=1355830066]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 40
+text = "0"
+
+[connection signal="body_entered" from="Ketchup" to="Ketchup" method="_on_body_entered"]
+[connection signal="body_entered" from="Maionese" to="Maionese" method="_on_body_entered"]
+[connection signal="body_entered" from="Mostarda" to="Mostarda" method="_on_body_entered"]
