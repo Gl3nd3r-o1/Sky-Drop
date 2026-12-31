@@ -8,8 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://bnp1hf4tq1wr6" path="res://songs/Monkeys%20Spinning%20Monkeys.mp3" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://cxjlklxxsatrf" path="res://ketchup.png" id="6_7mycd"]
 [ext_resource type="Script" uid="uid://dvew5mthmwxlv" path="res://gota.gd" id="6_272bh"]
+[ext_resource type="Script" uid="uid://bysj1f1kge67g" path="res://pimenta.gd" id="9_dg77c"]
 [ext_resource type="Texture2D" uid="uid://d20avyqgt4ddl" path="res://Maionese.png" id="9_kek77"]
 [ext_resource type="Texture2D" uid="uid://nbbymhpm0sku" path="res://Mostarda.png" id="10_4c57u"]
+[ext_resource type="Texture2D" uid="uid://brter2kyav87v" path="res://Pimenta.png" id="10_ycdy4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iju3l"]
 radius = 46.010868
@@ -18,7 +20,23 @@ radius = 46.010868
 size = Vector2(2611, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
-size = Vector2(24, 24)
+size = Vector2(33.333435, 55)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_w48qg"]
+a = Vector2(-16.666626, 13.333374)
+b = Vector2(-1.666626, 45)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2cqfq"]
+a = Vector2(-6.666626, 38.333374)
+b = Vector2(-8.333252, 51.666626)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_yaehf"]
+a = Vector2(-1.666748, 21.666626)
+b = Vector2(-18.333374, 45)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_vivmo"]
+a = Vector2(-16.666626, 26.666626)
+b = Vector2(-16.666626, 40)
 
 [node name="Pai" type="Node2D" unique_id=1255827260]
 script = ExtResource("1_5vw27")
@@ -59,7 +77,7 @@ autoplay = true
 parameters/looping = true
 
 [node name="Ketchup" type="Area2D" parent="." unique_id=625837131]
-position = Vector2(208, 102)
+position = Vector2(464, 685)
 script = ExtResource("6_272bh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ketchup" unique_id=461346996]
@@ -69,9 +87,37 @@ texture = ExtResource("6_7mycd")
 [node name="Colisao" type="CollisionShape2D" parent="Ketchup" unique_id=1816186905]
 shape = SubResource("RectangleShape2D_272bh")
 
+[node name="Pimenta" type="Area2D" parent="." unique_id=1986112238]
+position = Vector2(693, 699)
+scale = Vector2(0.6, 0.6)
+script = ExtResource("9_dg77c")
+velocity = 340.0
+value = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Pimenta" unique_id=796251042]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("10_ycdy4")
+
+[node name="Colisao" type="CollisionShape2D" parent="Pimenta" unique_id=2109424742]
+position = Vector2(4.0650368e-05, -13.333414)
+shape = SubResource("SegmentShape2D_w48qg")
+
+[node name="Colisao3" type="CollisionShape2D" parent="Pimenta" unique_id=2101676770]
+position = Vector2(6.666708, -21.666748)
+shape = SubResource("SegmentShape2D_2cqfq")
+
+[node name="Colisao4" type="CollisionShape2D" parent="Pimenta" unique_id=1602920579]
+position = Vector2(18.333374, -28.333414)
+shape = SubResource("SegmentShape2D_yaehf")
+
+[node name="Colisao2" type="CollisionShape2D" parent="Pimenta" unique_id=2011858509]
+position = Vector2(4.0650368e-05, -40.00008)
+shape = SubResource("SegmentShape2D_vivmo")
+
 [node name="Maionese" type="Area2D" parent="." unique_id=1544915240]
-position = Vector2(973, -319)
+position = Vector2(832, 729)
 script = ExtResource("6_272bh")
+velocity = 260.0
 value = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Maionese" unique_id=996714627]
@@ -82,8 +128,9 @@ texture = ExtResource("9_kek77")
 shape = SubResource("RectangleShape2D_272bh")
 
 [node name="Mostarda" type="Area2D" parent="." unique_id=1571516521]
-position = Vector2(371, -761)
+position = Vector2(561, 709)
 script = ExtResource("6_272bh")
+velocity = 320.0
 value = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Mostarda" unique_id=1164410647]
@@ -94,11 +141,23 @@ texture = ExtResource("10_4c57u")
 shape = SubResource("RectangleShape2D_272bh")
 
 [node name="Placar" type="Label" parent="." unique_id=1355830066]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 24.0
+offset_top = 19.0
+offset_right = 64.0
+offset_bottom = 74.0
 theme_override_font_sizes/font_size = 40
 text = "0"
 
+[node name="Vidas" type="Label" parent="." unique_id=229487932]
+offset_left = -1135.0
+offset_top = 7.0
+offset_right = -1095.0
+offset_bottom = 76.0
+layout_direction = 3
+theme_override_font_sizes/font_size = 50
+text = "3"
+
 [connection signal="body_entered" from="Ketchup" to="Ketchup" method="_on_body_entered"]
+[connection signal="body_entered" from="Pimenta" to="Pimenta" method="_on_body_entered"]
 [connection signal="body_entered" from="Maionese" to="Maionese" method="_on_body_entered"]
 [connection signal="body_entered" from="Mostarda" to="Mostarda" method="_on_body_entered"]

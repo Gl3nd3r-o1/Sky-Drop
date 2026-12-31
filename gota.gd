@@ -1,6 +1,6 @@
 extends Area2D
 
-const VELOCITY = 250.0
+@export var velocity = 200.0
 @export var value = 1
 
 func back_to_top():
@@ -9,13 +9,18 @@ func back_to_top():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.y += VELOCITY * delta
+	position.y += velocity * delta
 	
 	if position.y >= 648:
 		back_to_top()
-		get_parent().score_points(-20)
+		get_parent().tracks_abscenses()
+		#get_parent().score_points(-20)
 
 func _on_body_entered(body: Node2D) -> void: 
 	if body.name == "Player":
 		get_parent().score_points(value)
 		back_to_top()
+
+func _ready() -> void:
+	back_to_top()
+	position.y = randf_range(-600, -40)
